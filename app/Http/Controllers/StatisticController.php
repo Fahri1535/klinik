@@ -53,7 +53,7 @@ class StatisticController extends Controller
 
         // Kunjungan per dokter
         $dokterRows = $visits()
-            ->selectRaw("doctor_id, COUNT(*) as jumlah, SUM(status = 'selesai') as selesai")
+            ->selectRaw("doctor_id, COUNT(*) as jumlah, SUM(CASE WHEN status = 'selesai' THEN 1 ELSE 0 END) as selesai")
             ->groupBy('doctor_id')->orderByDesc('jumlah')->limit(5)->get();
         $namaDokter = Doctor::whereIn('id', $dokterRows->pluck('doctor_id'))->get()->keyBy('id');
         $perDokter = $dokterRows->map(fn ($r) => [

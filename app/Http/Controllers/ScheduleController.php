@@ -16,7 +16,7 @@ class ScheduleController extends Controller
         $hanyaSendiri = $user->hasRole('dokter') && ! $user->hasRole('admin');
         $hari     = $request->query('hari');
         $doctorId = $hanyaSendiri ? null : $request->query('doctor_id');
-        $urutHari = "FIELD(hari, '".implode("','", Schedule::HARI)."')";
+        $urutHari = "CASE hari ".collect(Schedule::HARI)->map(fn ($h, $i) => "WHEN '{$h}' THEN {$i}")->implode(' ')." ELSE 99 END";
 
         $doctors = Doctor::query()
             ->when($hanyaSendiri, fn ($q) => $q->where('user_id', $user->id))

@@ -107,7 +107,7 @@ class DashboardController extends Controller
             return [];
         }
 
-        $urutHari = "FIELD(hari, '".implode("','", Schedule::HARI)."')";
+        $urutHari = "CASE hari ".collect(Schedule::HARI)->map(fn ($h, $i) => "WHEN '{$h}' THEN {$i}")->implode(' ')." ELSE 99 END";
 
         return $dokter->schedules()
             ->orderByRaw($urutHari)

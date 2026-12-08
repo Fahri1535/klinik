@@ -12,8 +12,10 @@
   .tabel-user tbody tr:hover td:first-child { box-shadow: none; }
   .table-flag.tabel-user tr.row-active td { background-color: #F9FAFB; }
   .table-flag.tabel-user tr.row-active td:first-child { border-left-color: #94A3B8; }
-  .tabel-user .avatar { --tblr-avatar-size: 2rem; width: 2rem; height: 2rem; font-size: .75rem; background: #E5E7EB; color: #374151; }
-  .tabel-user .avatar-name .fw-medium { font-size: .9rem; color: #111827; }
+  .tabel-user .no-col { width: 1%; white-space: nowrap; color: #6B7280; font-size: .85rem; text-align: center; }
+  .tabel-user .nama-user { font-size: .9rem; color: #111827; }
+  .tabel-user .avatar-mini { display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem; border-radius: 50%;
+    font-size: .6rem; font-weight: 700; line-height: 1; background: #E5E7EB; color: #374151; flex: none; }
   .tabel-user .badge-anda { font-size: .65rem; font-weight: 600; padding: .15rem .5rem; border-radius: 999px; background: #E5E7EB; color: #374151; }
   .tabel-user td.email-col { color: #6B7280; font-size: .875rem; }
   .tabel-user .role-pill { border-radius: 999px; padding: .3rem .75rem; font-weight: 600; font-size: .75rem; }
@@ -28,8 +30,9 @@
   :root[data-bs-theme="dark"] .tabel-user tbody td { border-bottom-color: #1F2B2D; }
   :root[data-bs-theme="dark"] .tabel-user tbody tr:hover td,
   :root[data-bs-theme="dark"] .table-flag.tabel-user tr.row-active td { background: #162022; }
-  :root[data-bs-theme="dark"] .tabel-user .avatar { background: #2A3638; color: #D5DEE0; }
-  :root[data-bs-theme="dark"] .tabel-user .avatar-name .fw-medium { color: #F2F5F6; }
+  :root[data-bs-theme="dark"] .tabel-user .avatar-mini { background: #2A3638; color: #D5DEE0; }
+  :root[data-bs-theme="dark"] .tabel-user .nama-user { color: #F2F5F6; }
+  :root[data-bs-theme="dark"] .tabel-user .no-col { color: #9AA8AA; }
   :root[data-bs-theme="dark"] .tabel-user .badge-anda { background: #2A3638; color: #D5DEE0; }
   :root[data-bs-theme="dark"] .tabel-user td.email-col { color: #9AA8AA; }
   :root[data-bs-theme="dark"] .tabel-user .role-pill.bg-teal-lt { background: rgba(129,140,248,.18); color: #C7D2FE; }
@@ -93,6 +96,7 @@
     <table class="table table-vcenter card-table table-flag tabel-user">
       <thead>
         <tr>
+          <th class="no-col">No</th>
           <th>Nama</th>
           <th>Email</th>
           <th>Role</th>
@@ -103,9 +107,15 @@
         @forelse($users as $u)
           @php $nama = $u->roles->first()?->name; @endphp
           <tr class="{{ $u->id === auth()->id() ? 'row-active' : '' }}">
+            <td class="no-col">{{ $users->firstItem() + $loop->index }}</td>
             <td>
+              @php
+                $kata = preg_split('/\s+/', trim(preg_replace('/^(drg|dr)\.?\s+/i', '', (string) $u->name)));
+                $inisial = mb_strtoupper(mb_substr($kata[0] ?? '', 0, 1).mb_substr($kata[1] ?? '', 0, 1));
+              @endphp
               <div class="d-flex align-items-center gap-2">
-                <x-avatar-name :name="$u->name" />
+                <span class="fw-medium nama-user">{{ $u->name }}</span>
+                <span class="avatar-mini" aria-hidden="true">{{ $inisial ?: '?' }}</span>
                 @if($u->id === auth()->id())<span class="badge-anda">Anda</span>@endif
               </div>
             </td>
@@ -131,7 +141,7 @@
           </tr>
         @empty
           <tr>
-            <td colspan="4">
+            <td colspan="5">
               <x-empty-state :text="$teksKosong" icon="users" />
             </td>
           </tr>
