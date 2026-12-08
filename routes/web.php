@@ -29,7 +29,12 @@ Route::middleware('guest')->group(function () {
 
 // Sudah login
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+    // Logout tidak diblokir 419 bila sesi/token sudah kedaluwarsa; pengguna tanpa sesi diarahkan ke login oleh middleware auth.
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout')
+        ->withoutMiddleware([
+            \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+            \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
+        ]);
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::view('/about', 'about')->name('about');
 
