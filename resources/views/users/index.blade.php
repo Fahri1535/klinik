@@ -3,13 +3,19 @@
 
 @push('styles')
 <style>
-  /* Kolom Aksi (ubah/hapus) selalu terlihat walau tabel digulir ke samping */
-  .tabel-user th.w-1, .tabel-user td.aksi-col { position: sticky; right: 0; z-index: 1; box-shadow: -6px 0 6px -6px rgba(0,0,0,.15); }
-  .tabel-user td.aksi-col { background: var(--tblr-card-bg, #fff); }
-  .tabel-user thead th.w-1 { background: #E8F4F1; }
-  .tabel-user tr.row-active td.aksi-col { background-color: #F1FAF9; }
-  :root[data-bs-theme="dark"] .tabel-user thead th.w-1 { background: #142A2B; }
-  :root[data-bs-theme="dark"] .tabel-user tr.row-active td.aksi-col { background-color: #142628; }
+  /* Tabel user: ringkas, tanpa gulir samping */
+  .tabel-user-wrap > table.tabel-user { min-width: 0; width: 100%; }
+  .tabel-user thead th { padding: .6rem .9rem; font-size: .72rem; letter-spacing: .04em; }
+  .tabel-user tbody td { padding: .4rem .9rem; }
+  .tabel-user .avatar { --tblr-avatar-size: 2rem; width: 2rem; height: 2rem; font-size: .75rem; }
+  .tabel-user .avatar-name .fw-medium { font-size: .9rem; }
+  .tabel-user .badge-anda { font-size: .65rem; font-weight: 600; padding: .15rem .45rem; border-radius: 999px; background: #E3F4F1; color: #0A5759; }
+  .tabel-user td.email-col { color: #5B6B6B; font-size: .875rem; }
+  .tabel-user .role-pill { border-radius: 999px; padding: .3rem .7rem; font-weight: 600; font-size: .75rem; }
+  .tabel-user th.aksi-head, .tabel-user td.aksi-col { text-align: right; width: 1%; white-space: nowrap; }
+  .tabel-user .btn-icon { width: 2rem; height: 2rem; border-radius: .6rem; }
+  :root[data-bs-theme="dark"] .tabel-user .badge-anda { background: rgba(127, 214, 194, .14); color: #BFEFE3; }
+  :root[data-bs-theme="dark"] .tabel-user td.email-col { color: #A9BCBC; }
 </style>
 @endpush
 
@@ -64,34 +70,39 @@
     </form>
   </div>
 
-  <div class="table-responsive">
+  <div class="table-responsive tabel-user-wrap">
     <table class="table table-vcenter card-table table-flag tabel-user">
       <thead>
         <tr>
           <th>Nama</th>
           <th>Email</th>
           <th>Role</th>
-          <th class="w-1">Aksi</th>
+          <th class="aksi-head">Aksi</th>
         </tr>
       </thead>
       <tbody>
         @forelse($users as $u)
           @php $nama = $u->roles->first()?->name; @endphp
           <tr class="{{ $u->id === auth()->id() ? 'row-active' : '' }}">
-            <td><x-avatar-name :name="$u->name" :sub="$u->id === auth()->id() ? 'Akun Anda' : null" /></td>
-            <td class="text-secondary"><span class="cell-icon"><i class="ti ti-mail"></i>{{ $u->email }}</span></td>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <x-avatar-name :name="$u->name" />
+                @if($u->id === auth()->id())<span class="badge-anda">Anda</span>@endif
+              </div>
+            </td>
+            <td class="email-col">{{ $u->email }}</td>
             <td>
               @if($nama)
-                <span class="badge {{ $warnaRole[$nama] ?? 'bg-secondary-lt' }}"><i class="ti ti-{{ ['admin' => 'shield-lock', 'dokter' => 'stethoscope', 'pasien' => 'user-heart'][$nama] ?? 'user' }} me-1"></i>{{ ucfirst($nama) }}</span>
+                <span class="badge role-pill {{ $warnaRole[$nama] ?? 'bg-secondary-lt' }}"><i class="ti ti-{{ ['admin' => 'shield-lock', 'dokter' => 'stethoscope', 'pasien' => 'user-heart'][$nama] ?? 'user' }} me-1"></i>{{ ucfirst($nama) }}</span>
               @else
                 <span class="text-secondary">-</span>
               @endif
             </td>
             <td class="aksi-col">
-              <div class="btn-list flex-nowrap">
-              <a href="{{ route('users.edit', $u) }}" class="btn btn-sm btn-icon" title="Ubah" aria-label="Ubah"><i class="ti ti-pencil"></i></a>
+              <div class="btn-list flex-nowrap justify-content-end">
+              <a href="{{ route('users.edit', $u) }}" class="btn btn-sm btn-icon btn-ghost-secondary" title="Ubah" aria-label="Ubah"><i class="ti ti-pencil"></i></a>
               @if($u->id !== auth()->id())
-                <button type="button" class="btn btn-sm btn-icon btn-outline-danger"
+                <button type="button" class="btn btn-sm btn-icon btn-ghost-danger"
                         data-bs-toggle="modal" data-bs-target="#hapus-{{ $u->id }}" title="Hapus" aria-label="Hapus"><i class="ti ti-trash"></i></button>
               @endif
               </div>

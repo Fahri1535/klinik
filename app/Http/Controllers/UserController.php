@@ -26,7 +26,7 @@ class UserController extends Controller
                         ->where('model_has_roles.model_type', \App\Models\User::class)
                         ->limit(1), $d),
             ], [['name', 'asc']]))
-            ->paginate(10)
+            ->paginate(8)
             ->withQueryString();
 
         return view('users.index', compact('users'));
