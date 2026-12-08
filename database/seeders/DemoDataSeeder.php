@@ -105,6 +105,18 @@ class DemoDataSeeder extends Seeder
         return Medicine::whereIn('kode', array_column($data, 0))->orderBy('kode')->get()->values();
     }
 
+    /** Akun login demo (password123) dengan role tertentu. */
+    private function akun(string $nama, string $email, string $role): User
+    {
+        $user = User::updateOrCreate(
+            ['email' => $email],
+            ['name' => $nama, 'password' => 'password123', 'email_verified_at' => now()]
+        );
+        $user->syncRoles([$role]);
+
+        return $user;
+    }
+
     private function dokter()
     {
         // Dokter demo: terhubung ke dokter@klinik.test, dipakai ulang bila sudah ada.
@@ -117,11 +129,12 @@ class DemoDataSeeder extends Seeder
         ])->save();
 
         $lain = [
-            ['dr. Rina Kusuma, Sp.A', 'Spesialis Anak', '3173-0002-2019-0014', '081234567802'],
-            ['drg. Maya Sari',        'Dokter Gigi',    '3173-0004-2021-0033', '081234567804'],
+            ['dr. Rina Kusuma, Sp.A', 'Spesialis Anak', '3173-0002-2019-0014', '081234567802', 'rina@klinik.test'],
+            ['drg. Maya Sari',        'Dokter Gigi',    '3173-0004-2021-0033', '081234567804', 'maya@klinik.test'],
         ];
-        foreach ($lain as [$nama, $spesialisasi, $no_str, $no_hp]) {
-            Doctor::updateOrCreate(['no_str' => $no_str], compact('nama', 'spesialisasi', 'no_hp'));
+        foreach ($lain as [$nama, $spesialisasi, $no_str, $no_hp, $email]) {
+            $user_id = $this->akun($nama, $email, 'dokter')->id;
+            Doctor::updateOrCreate(['no_str' => $no_str], compact('nama', 'spesialisasi', 'no_hp', 'user_id'));
         }
 
         return Doctor::whereIn('no_str', [self::STR_ANDI, '3173-0002-2019-0014', '3173-0004-2021-0033'])
@@ -141,15 +154,16 @@ class DemoDataSeeder extends Seeder
         ])->save();
 
         $data = [
-            ['Siti Aminah',    '3276014202850002', '1985-02-02', 'P', 'Jl. Kenanga No. 5, Depok',            '081234567802'],
-            ['Agus Pratama',   '3276011503920003', '1992-03-15', 'L', 'Jl. Mawar No. 21, Bogor',             '081234567803'],
-            ['Dewi Lestari',   '3276015004950004', '1995-04-10', 'P', 'Jl. Anggrek No. 8, Depok',            '081234567804'],
-            ['Rizky Ramadhan', '3276012005000005', '2000-05-20', 'L', 'Jl. Cempaka No. 3, Jakarta Selatan',  '081234567805'],
-            ['Nur Hidayati',   '3276016006780006', '1978-06-20', 'P', 'Jl. Dahlia No. 17, Depok',            '081234567806'],
+            ['Siti Aminah',    '3276014202850002', '1985-02-02', 'P', 'Jl. Kenanga No. 5, Depok',            '081234567802', 'siti@klinik.test'],
+            ['Agus Pratama',   '3276011503920003', '1992-03-15', 'L', 'Jl. Mawar No. 21, Bogor',             '081234567803', 'agus@klinik.test'],
+            ['Dewi Lestari',   '3276015004950004', '1995-04-10', 'P', 'Jl. Anggrek No. 8, Depok',            '081234567804', 'dewi@klinik.test'],
+            ['Rizky Ramadhan', '3276012005000005', '2000-05-20', 'L', 'Jl. Cempaka No. 3, Jakarta Selatan',  '081234567805', 'rizky@klinik.test'],
+            ['Nur Hidayati',   '3276016006780006', '1978-06-20', 'P', 'Jl. Dahlia No. 17, Depok',            '081234567806', 'nur@klinik.test'],
         ];
         $ids = [$p->id];
-        foreach ($data as [$nama, $nik, $tanggal_lahir, $jenis_kelamin, $alamat, $no_hp]) {
-            $ids[] = Patient::updateOrCreate(['nik' => $nik], compact('nama', 'tanggal_lahir', 'jenis_kelamin', 'alamat', 'no_hp'))->id;
+        foreach ($data as [$nama, $nik, $tanggal_lahir, $jenis_kelamin, $alamat, $no_hp, $email]) {
+            $user_id = $this->akun($nama, $email, 'pasien')->id;
+            $ids[] = Patient::updateOrCreate(['nik' => $nik], compact('nama', 'tanggal_lahir', 'jenis_kelamin', 'alamat', 'no_hp', 'user_id'))->id;
         }
 
         return Patient::whereIn('id', $ids)->orderBy('id')->get()->values();
