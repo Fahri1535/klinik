@@ -1,0 +1,63 @@
+/* Halaman Statistik - melengkapi klinik.css (kelas .bar-chart/.bar-col dipakai ulang dari dashboard) */
+.bar-chart { display: flex; align-items: flex-end; gap: .6rem; height: 230px; padding-top: 1.25rem; }
+.bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.bar-col .bar-val { font-size: .8125rem; font-weight: 600; margin-bottom: .25rem; }
+.bar-col .bar { width: 100%; max-width: 44px; border-radius: 8px 8px 3px 3px; background: #BFE3DF; min-height: 4px; }
+.bar-col.is-today .bar { background: #0B7A7C; }
+.bar-col { cursor: default; }
+.bar-col .bar { transform-origin: bottom center; transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), background-color .2s ease, box-shadow .2s ease; }
+.bar-col .bar-val { transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), color .2s ease; }
+.bar-col:hover .bar { transform: scale(1.12, 1.05); background: #7FD6C2; box-shadow: 0 6px 14px -6px rgba(11, 122, 124, .55); }
+.bar-col.is-today:hover .bar { background: #0B7A7C; box-shadow: 0 6px 14px -6px rgba(11, 122, 124, .75); }
+.bar-col:hover .bar-val { transform: translateY(-3px); color: #0B7A7C; }
+
+:root[data-bs-theme="dark"] .bar-col:hover .bar { background: rgba(127, 214, 194, .55); box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .6); }
+:root[data-bs-theme="dark"] .bar-col.is-today:hover .bar { background: #2BA3A5; }
+:root[data-bs-theme="dark"] .bar-col:hover .bar-val { color: #7FD6C2; }
+@media (prefers-reduced-motion: reduce) { .bar-col .bar, .bar-col .bar-val { transition: none; } .bar-col:hover .bar, .bar-col:hover .bar-val { transform: none; } }
+.bar-col .bar-lbl { font-size: .8125rem; color: #6B7280; margin-top: .4rem; white-space: nowrap; }
+.stat-chart.is-dense { gap: 3px; }
+.stat-chart.is-dense .bar-val { display: none; }
+.stat-chart.is-dense .bar { border-radius: 4px 4px 2px 2px; max-width: none; }
+.stat-chart.is-dense .bar-lbl { font-size: .72rem; overflow: visible; }
+.stat-chart .bar-lbl.is-hidden { visibility: hidden; }
+
+/* Pilihan rentang */
+.range-switch .btn { border-color: #D5E3E3; color: #4B5B5B; font-weight: 500; }
+.range-switch .btn.active { background: #0B7A7C; border-color: #0B7A7C; color: #fff; }
+.range-switch .btn:not(.active):hover { background: #EAF5F5; color: #074F51; }
+
+/* Komposisi (status / jenis kelamin) */
+.stat-split { display: flex; height: 12px; border-radius: 99px; overflow: hidden; gap: 2px; background: #EAF2F2; }
+.stat-split .seg { min-width: 6px; }
+.tone-yellow { --t: #F59E0B; } .tone-blue { --t: #3B82F6; } .tone-green { --t: #22A06B; } .tone-red { --t: #EF4444; } .tone-teal { --t: #0B7A7C; }
+.stat-split .seg, .stat-legend .dot, .dot.tone-blue, .dot.tone-teal { background: var(--t); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.stat-legend-row { display: flex; align-items: center; gap: .6rem; padding: .4rem 0; }
+.stat-legend-row + .stat-legend-row { border-top: 1px dashed #E3EEEE; }
+.stat-pct { min-width: 2.6rem; text-align: right; }
+
+/* Peringkat */
+.rank-item { padding-top: 1rem; padding-bottom: 1rem; }
+.rank-no { width: 2rem; height: 2rem; border-radius: 10px; background: #DDF1EF; color: #0B7A7C; font-weight: 700; font-size: .875rem; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.rank-no .ti { font-size: 1.1rem; }
+.rank-num { font-family: var(--klinik-display); font-weight: 700; font-size: 1.15rem; line-height: 1.1; white-space: nowrap; }
+.rank-num small { display: block; font-family: var(--tblr-font-sans-serif); font-weight: 400; font-size: .72rem; color: #6B7280; }
+.rank-bar { height: 6px; border-radius: 99px; background: #EAF2F2; overflow: hidden; }
+.rank-bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2BA3A5, #0B7A7C); }
+.rank-item.tone-amber .rank-no { background: #FEF3DC; color: #B7791F; }
+.rank-item.tone-amber .rank-bar span { background: linear-gradient(90deg, #F8C25E, #F59E0B); }
+
+/* Mode gelap */
+:root[data-bs-theme="dark"] .bar-col .bar { background: rgba(127, 214, 194, .28); }
+:root[data-bs-theme="dark"] .bar-col.is-today .bar { background: #2BA3A5; }
+:root[data-bs-theme="dark"] .bar-col .bar-lbl { color: #93A7A7; }
+:root[data-bs-theme="dark"] .range-switch .btn { border-color: #2A4546; color: #C9D6D6; }
+:root[data-bs-theme="dark"] .range-switch .btn.active { background: #2BA3A5; border-color: #2BA3A5; color: #06191A; }
+:root[data-bs-theme="dark"] .range-switch .btn:not(.active):hover { background: rgba(127, 214, 194, .1); color: #BFEFE3; }
+:root[data-bs-theme="dark"] .stat-split, :root[data-bs-theme="dark"] .rank-bar { background: #1A2E2F; }
+:root[data-bs-theme="dark"] .stat-legend-row + .stat-legend-row { border-top-color: #1F3637; }
+:root[data-bs-theme="dark"] .rank-no { background: rgba(127, 214, 194, .14); color: #7FD6C2; }
+:root[data-bs-theme="dark"] .rank-item.tone-amber .rank-no { background: rgba(245, 158, 11, .16); color: #F5B454; }
+:root[data-bs-theme="dark"] .rank-num small { color: #93A7A7; }
+@media (max-width: 575.98px) { .bar-chart { gap: .35rem; height: 200px; } }

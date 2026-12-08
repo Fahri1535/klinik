@@ -1,0 +1,193 @@
+/* Login "Mode Iseng": efek kolom username dan password (langkah D3 - D7) */
+.auth-input.iseng-pecah, .auth-input.iseng-geser,
+.auth-input.iseng-hilang, .auth-input.iseng-menyatu, .auth-input.iseng-patah-hilang, .auth-input.iseng-huruf-aktif,
+.auth-input.iseng-email-hapus, .auth-input.iseng-email-hilang, .auth-input.iseng-email-lenyap, .auth-input.iseng-cermin { position: relative; }
+.iseng-lock { pointer-events: none; }
+
+/* ----- Pecah (username) ----- */
+.auth-input.iseng-pecah > .form-control,
+.auth-input.iseng-pecah > .auth-input-icon { visibility: hidden; }
+.iseng-serpihan { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.iseng-serpihan .p {
+  position: absolute; inset: 0; filter: drop-shadow(0 1px 1.5px rgba(5, 47, 49, .28));
+  animation: iseng-pecah 1s cubic-bezier(.45, 0, .9, .6) var(--dl, 0s) forwards;
+}
+.iseng-serpihan .p i { position: absolute; inset: 0; clip-path: var(--cp); background: #F6FAFA; }
+.iseng-serpihan .p i.v1 { background: #EEF6F6; }
+.iseng-serpihan .p i.v2 { background: #F9FCFC; }
+.iseng-serpihan .p i.v3 { background: #E9F3F3; }
+@keyframes iseng-pecah {
+  0%, 14% { transform: none; opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+}
+.auth-input.iseng-menyatu { animation: iseng-menyatu .45s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes iseng-menyatu { from { transform: scale(.9); opacity: .2; } to { transform: none; opacity: 1; } }
+
+/* ----- Geser (username) ----- */
+.auth-input.iseng-geser { animation: iseng-geser .8s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes iseng-geser {
+  0%   { transform: translateX(0); }
+  35%  { transform: translateX(42px) rotate(1.5deg); }
+  70%  { transform: translateX(-12px); }
+  100% { transform: translateX(0); }
+}
+
+/* ----- Patah lalu hilang (password, ketik cepat): belahan dianimasikan lewat JS (.iseng-patah-pw) ----- */
+.auth-input.iseng-patah-hilang > .form-control,
+.auth-input.iseng-patah-hilang > .auth-input-icon,
+.auth-input.iseng-patah-hilang > .auth-input-toggle { visibility: hidden; }
+/* ----- Huruf lenyap (password, ketik lambat) ----- */
+.iseng-huruf {
+  position: absolute; z-index: 6; pointer-events: none; line-height: 1; color: #0B7A7C;
+  transform: translate(0, -50%); transform-origin: 0 50%;
+  animation: iseng-huruf .65s cubic-bezier(.3, 0, .6, 1) forwards;
+}
+@keyframes iseng-huruf {
+  0%   { transform: translate(0, -50%) scale(1.5); opacity: 1; }
+  25%  { transform: translate(0, -50%) scale(1.1); opacity: 1; }
+  100% { transform: translate(6px, -230%) rotate(24deg) scale(.3); opacity: 0; }
+}
+:root[data-bs-theme="dark"] .iseng-huruf { color: #7FD6C2; }
+
+/* ----- Email: isi otomatis lenyap bertahap, kolom hilang lalu muncul (E1) ----- */
+.auth-input.iseng-email-hapus > .form-control { color: transparent !important; -webkit-text-fill-color: transparent !important; caret-color: transparent; text-shadow: none; }
+.iseng-huruf-email {
+  position: absolute; z-index: 6; pointer-events: none; line-height: 1; white-space: pre;
+  transform: translate(0, -50%); transform-origin: 50% 50%;
+}
+.iseng-huruf-email.lenyap { animation: iseng-lenyap .38s cubic-bezier(.4, 0, .8, .6) forwards; }
+@keyframes iseng-lenyap {
+  0%   { transform: translate(0, -50%) scale(1); opacity: 1; filter: blur(0); }
+  100% { transform: translate(0, -110%) scale(.2); opacity: 0; filter: blur(2px); }
+}
+.auth-input.iseng-email-hilang { opacity: 0; transform: scale(.96); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+
+input#email:-webkit-autofill, input#password:-webkit-autofill { animation: iseng-autofill 1ms; }
+@keyframes iseng-autofill { from { opacity: 1; } to { opacity: 1; } }
+
+/* ----- Email: kolom terbalik (mirror) + huruf acak terbang (E2) ----- */
+.auth-input.iseng-cermin { transform: scaleX(-1); transition: transform .45s cubic-bezier(.34, 1.4, .64, 1); }
+.iseng-huruf-email.terbang { animation: iseng-terbang .7s cubic-bezier(.3, 0, .6, 1) forwards; }
+@keyframes iseng-terbang {
+  0%   { transform: translate(0, -50%) scale(1.5); opacity: 1; }
+  100% { transform: translate(6px, -230%) rotate(24deg) scale(.3); opacity: 0; }
+}
+
+/* ----- Hilang (password) ----- */
+.auth-input.iseng-hilang { opacity: 0; transform: scale(.96); transition: opacity .6s ease, transform .6s ease; }
+.auth-input.iseng-muncul { animation: iseng-muncul .5s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes iseng-muncul { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ----- Tombol Masuk (5 klik) ----- */
+.auth-box .btn-primary.iseng-tombol {
+  position: relative; z-index: 3;
+  transition: transform .55s cubic-bezier(.34, 1.35, .64, 1), box-shadow .15s ease, background-color .15s ease;
+}
+.iseng-goyang { animation: iseng-goyang .8s ease; }
+@keyframes iseng-goyang { 0%, 100% { rotate: 0deg; } 15% { rotate: -4deg; } 35% { rotate: 4deg; } 55% { rotate: -3deg; } 75% { rotate: 2deg; } }
+
+/* bayangan tombol (efek "jejak" langkah 6) */
+.iseng-hantu {
+  position: fixed; z-index: 2; pointer-events: none; border-radius: .6rem; background: #0B7A7C; opacity: .4;
+  animation: iseng-hantu .55s ease-out forwards;
+}
+@keyframes iseng-hantu { to { opacity: 0; transform: scale(.7); } }
+:root[data-bs-theme="dark"] .iseng-hantu { background: #7FD6C2; }
+
+/* ----- Tombol "Kembali normal" dan toast ----- */
+.iseng-reset {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1080;
+  display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1rem; border-radius: 999px;
+  background: #fff; border: 1px solid #CFE8E5; color: #0B7A7C; font-weight: 600; font-size: .875rem;
+  box-shadow: 0 10px 24px -10px rgba(7, 79, 81, .5);
+  opacity: 0; transform: translateY(14px) scale(.96); pointer-events: none;
+  transition: opacity .25s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1), background-color .15s ease;
+}
+.iseng-reset.tampil { opacity: 1; transform: none; pointer-events: auto; }
+.iseng-reset:hover { background: #EAF5F5; color: #074F51; }
+.iseng-reset .ti { font-size: 1.1rem; transition: transform .4s ease; }
+.iseng-reset:hover .ti { transform: rotate(-180deg); }
+.iseng-reset:focus-visible { outline: 2px solid #7FD6C2; outline-offset: 2px; }
+.iseng-toast {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1090; padding: .6rem 1rem; border-radius: 12px;
+  background: #074F51; color: #fff; font-size: .875rem; font-weight: 500; box-shadow: 0 12px 28px -10px rgba(5, 47, 49, .6);
+  animation: iseng-toast-masuk .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.iseng-toast.keluar { opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
+@keyframes iseng-toast-masuk { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ----- Mode gelap ----- */
+:root[data-bs-theme="dark"] .iseng-serpihan .p { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .6)); }
+:root[data-bs-theme="dark"] .iseng-serpihan .p i { background: #0F1D1E; }
+:root[data-bs-theme="dark"] .iseng-serpihan .p i.v1 { background: #132426; }
+:root[data-bs-theme="dark"] .iseng-serpihan .p i.v2 { background: #0C191A; }
+:root[data-bs-theme="dark"] .iseng-serpihan .p i.v3 { background: #162A2C; }
+:root[data-bs-theme="dark"] :root[data-bs-theme="dark"] .iseng-reset { background: #101D1E; border-color: #2A4546; color: #7FD6C2; }
+:root[data-bs-theme="dark"] .iseng-reset:hover { background: rgba(127, 214, 194, .12); color: #BFEFE3; }
+:root[data-bs-theme="dark"] .iseng-toast { background: #1B5557; }
+
+@media (prefers-reduced-motion: reduce) {
+  .iseng-hantu { display: none; }
+  .iseng-serpihan, .iseng-patah-pw, .iseng-huruf, .iseng-huruf-email, .iseng-huruf-pw, .iseng-gelap,
+  .iseng-huruf-sedot, .iseng-lubang, .iseng-banting, .iseng-serpih-email, .iseng-benturan, .iseng-tali-box, .iseng-huruf-tarik, .iseng-bola-pw, .iseng-roket-lapis { display: none; }
+  .auth-input.iseng-geser, .auth-input.iseng-menyatu, .auth-input.iseng-muncul, .iseng-goyang { animation: none; }
+  .auth-input.iseng-hilang { transition: none; }
+}
+
+/* ----- Password terisi otomatis / tempel: menghitam dari kiri-kanan ke tengah, digit muncrat (F1) ----- */
+.iseng-gelap { position: absolute; top: 0; bottom: 0; width: 0; background: #000; z-index: 5; pointer-events: none; transition: width .7s cubic-bezier(.5, 0, .3, 1); }
+.iseng-gelap.kiri { left: 0; }
+.iseng-gelap.kanan { right: 0; }
+.iseng-gelap.penuh { width: 50%; }
+.iseng-bola-pw {
+  position: fixed; z-index: 2147483000; pointer-events: none; border-radius: 50%; background: #000;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 0 8px 1px rgba(0, 0, 0, .55); will-change: transform, opacity;
+}
+.iseng-huruf-pw { z-index: 2147483000; pointer-events: none; line-height: 1; white-space: pre; color: #1FB5A8; font-weight: 700; will-change: transform, opacity; }
+@keyframes iseng-muncrat {
+  0%   { transform: translate(0, -50%) scale(1.3); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(-50% + var(--dy))) rotate(var(--rot)) scale(.3); opacity: 0; }
+}
+
+/* ----- Email diketik cepat: huruf tersedot ke pojok kanan-tengah, kolom dibanting ke kanan lalu pecah (E3) ----- */
+.auth-input.iseng-email-lenyap { visibility: hidden; pointer-events: none; }
+.iseng-huruf-sedot { position: fixed; z-index: 2147483000; pointer-events: none; line-height: 1; white-space: pre; transform-origin: 0 50%; will-change: transform, opacity; }
+.iseng-lubang {
+  position: fixed; z-index: 2147483000; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #02191A 0 30%, transparent 33%),
+              conic-gradient(from 0deg, transparent 0, #1FB5A8 35%, transparent 60%, #7FD6C2 82%, transparent 100%);
+  box-shadow: 0 0 18px 4px rgba(31, 181, 168, .55); will-change: transform, opacity;
+}
+.iseng-benturan {
+  position: fixed; top: 0; bottom: 0; right: 0; width: 110px; z-index: 2147482990; pointer-events: none; opacity: 0;
+  background: linear-gradient(270deg, rgba(31, 181, 168, .6), rgba(31, 181, 168, 0));
+}
+
+/* ----- Email didiamkan: tali menarik kolom ke atas, huruf menyusul terbang (E4) ----- */
+.iseng-tali-box {
+  position: fixed; margin: 0; padding: 0; pointer-events: none; z-index: 2147483000; will-change: transform;
+  filter: drop-shadow(0 8px 10px rgba(5, 47, 49, .28));
+}
+.iseng-tali {
+  position: absolute; width: 3px; border-radius: 2px; pointer-events: none; will-change: transform;
+  background: repeating-linear-gradient(180deg, #B8955A 0 4px, #7A5C33 4px 8px);
+  box-shadow: 0 0 0 .5px rgba(60, 40, 15, .5);
+}
+.iseng-tali::after {
+  content: ''; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; margin-left: -6px;
+  box-sizing: border-box; border-radius: 50%; background: #7A5C33; border: 2px solid #C9A972;
+}
+.iseng-huruf-tarik { position: fixed; z-index: 2147483000; pointer-events: none; line-height: 1; white-space: pre; will-change: transform, opacity; }
+
+/* ----- Roket + gosong (G1): kolom email & password kosong lalu klik Masuk ----- */
+.iseng-roket-lapis { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; overflow: hidden; }
+.iseng-roket-lapis * { pointer-events: none; }
+.iseng-roket { position: absolute; left: 0; top: 0; width: 44px; height: 105px; margin: -52px 0 0 -22px; will-change: transform; filter: drop-shadow(0 0 10px rgba(255, 160, 40, .75)); }
+.iseng-roket svg { display: block; overflow: visible; }
+.iseng-roket .api { transform-box: view-box; transform-origin: 18px 66px; animation: iseng-api .09s linear infinite alternate; }
+@keyframes iseng-api { from { transform: scale(1, .85); } to { transform: scale(1.15, 1.25); } }
+.iseng-puff { position: absolute; border-radius: 50%; }
+.iseng-gosong {
+  background: radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgba(70, 25, 0, .45) 0, rgba(15, 6, 0, .68) 40%, rgba(0, 0, 0, .86) 100%);
+  -webkit-backdrop-filter: sepia(1) brightness(.3) contrast(1.15) saturate(.7); backdrop-filter: sepia(1) brightness(.3) contrast(1.15) saturate(.7);
+}

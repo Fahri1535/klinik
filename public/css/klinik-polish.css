@@ -1,0 +1,109 @@
+/* Polish tampilan Klinik Sehat. Dimuat SETELAH klinik.css. Semua tetap di tema teal. */
+:root {
+  --klinik-radius: 12px;
+  --klinik-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 14px rgba(11, 122, 124, .06);
+  --klinik-soft: #EAF5F5;
+  --klinik-head: #F1F8F8;
+}
+
+/* Kartu */
+.card {
+  border: 1px solid #E5E7EB;
+  border-radius: var(--klinik-radius);
+  box-shadow: var(--klinik-shadow);
+}
+.card-header { background: transparent; border-bottom: 1px solid #EEF2F2; }
+.card-header .card-title { font-weight: 600; }
+.card-footer { background: transparent; border-top: 1px solid #EEF2F2; }
+
+/* Judul halaman */
+.page-title { font-weight: 700; letter-spacing: -.01em; }
+.page-body { margin-top: 1.25rem; }
+
+/* Tabel */
+.table thead th {
+  background: var(--klinik-head);
+  color: #4B5563;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #E1EDED;
+}
+.card-table tbody tr { transition: background-color .12s ease; }
+.card-table tbody tr:hover td { background: #F7FBFB; }
+
+/* Tombol dan form */
+.btn { border-radius: 8px; }
+.btn-primary { box-shadow: 0 1px 2px rgba(11, 122, 124, .28); }
+.form-control, .form-select { border-radius: 8px; }
+.form-control:focus, .form-select:focus {
+  border-color: #0B7A7C;
+  box-shadow: 0 0 0 .2rem rgba(11, 122, 124, .15);
+}
+.form-label { font-weight: 500; }
+.badge { font-weight: 600; letter-spacing: .01em; }
+
+/* Detail (datagrid) */
+.datagrid-title { font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; }
+
+/* Kartu ringkasan */
+.mini-stat { transition: transform .15s ease, box-shadow .15s ease; }
+.mini-stat:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(16, 24, 40, .05), 0 8px 20px rgba(11, 122, 124, .10); }
+.mini-stat .avatar { border-radius: 10px; }
+.mini-stat .subheader { font-size: .68rem; letter-spacing: .06em; }
+
+/* Avatar inisial */
+.avatar-name .avatar { border-radius: 50%; flex-shrink: 0; }
+
+/* Menu samping (selector bawaan Tabler) */
+.navbar-vertical .nav-link { border-radius: 8px; margin: 1px .5rem; }
+.navbar-vertical .nav-link.active,
+.navbar-vertical .nav-item.active > .nav-link {
+  background: rgba(11, 122, 124, .10);
+  color: #0B7A7C;
+  font-weight: 600;
+}
+
+/* Cetak */
+@media print {
+  .card { box-shadow: none; border: 0; }
+  .mini-stat { display: none; }
+}
+
+/* ===== Rapikan tabel ===== */
+.card-table { --tblr-table-cell-padding-y: .8rem; }
+.card-table th, .card-table td { padding-top: .8rem; padding-bottom: .8rem; vertical-align: middle; }
+.card-table th:first-child, .card-table td:first-child { padding-left: 1.25rem; }
+.card-table th:last-child,  .card-table td:last-child  { padding-right: 1.25rem; }
+.card-table tbody td { border-bottom: 1px solid #EEF2F2; }
+.card-table tbody tr:last-child td { border-bottom: 0; }
+.card-table tbody tr:nth-child(even) td { background: #FBFDFD; }
+.card-table tbody tr:hover td { background: #F1F8F8; }
+
+/* Badge status/stok: lebar seragam agar kolom lurus */
+.card-table td .badge { min-width: 4.75rem; justify-content: center; }
+
+/* Tombol aksi ikon: kecil, rapi, sejajar */
+.card-table .btn-list { gap: .35rem; }
+.card-table .btn-icon.btn-sm { width: 2rem; height: 2rem; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.card-table .btn-icon.btn-sm .ti { font-size: 1.05rem; margin: 0; }
+.card-table .btn-icon.btn-sm:not(.btn-outline-danger):hover { background: var(--klinik-soft); border-color: #0B7A7C; color: #0B7A7C; }
+.card-table .btn-list form { margin: 0; }
+
+/* Teks pendukung di tabel */
+.card-table .text-secondary.small { line-height: 1.25; }
+
+/* Footer: info jumlah + pagination */
+.card-footer .pagination { margin: 0; }
+.card-footer .page-link { border-radius: 8px; }
+
+/* Tabel di layar kecil tetap bisa digulir */
+.table-responsive { border-radius: 0 0 var(--klinik-radius) var(--klinik-radius); }
+
+/* ===== Perbaikan kolom: nama tidak terpotong, aksi lurus ===== */
+.avatar-name .lh-sm { white-space: nowrap; }
+.card-table td.col-teks { max-width: 15rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-table td.aksi-col { white-space: nowrap; padding-left: 1rem; }
+.card-table th.w-1 { padding-left: 1rem; white-space: nowrap; }
+.card-table .btn-icon.btn-sm.btn-primary:hover { background: #095F61; border-color: #095F61; color: #fff; }

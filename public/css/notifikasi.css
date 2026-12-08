@@ -1,0 +1,104 @@
+/* Notifikasi: lonceng di topbar, dropdown, halaman daftar, lencana sidebar */
+.notif { position: relative; }
+.notif-toggle {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
+  background: transparent; color: #374151; font-size: 1.35rem; transition: background .15s, color .15s;
+}
+.notif-toggle:hover, .notif-toggle.show { background: #E4F3F2; color: #0B7A7C; }
+.notif-toggle:focus { outline: none; }
+.notif-toggle:focus-visible { box-shadow: 0 0 0 2px rgba(11, 122, 124, .45); }
+.notif-toggle.has-unread i { animation: notif-ring 1.1s ease .4s 1; transform-origin: 50% 12%; }
+@keyframes notif-ring {
+  0%, 100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); }
+  45% { transform: rotate(10deg); } 60% { transform: rotate(-8deg); } 75% { transform: rotate(4deg); }
+}
+.notif-badge {
+  position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding: 0 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: #E5484D; color: #fff; font-size: .68rem; font-weight: 700; line-height: 1;
+  box-shadow: 0 0 0 2px #fff; font-family: var(--tblr-font-sans-serif);
+}
+.notif-badge[hidden], #notif-readall[hidden], .nav-notif-badge[hidden] { display: none !important; }
+
+.notif-menu {
+  width: 380px; max-width: calc(100vw - 1.5rem); padding: 0; overflow: hidden;
+  border: 1px solid var(--klinik-line); border-radius: var(--klinik-radius); box-shadow: 0 12px 32px rgba(7, 79, 81, .16);
+}
+.notif-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .85rem 1.1rem; border-bottom: 1px solid var(--klinik-line); }
+.notif-head-title { font-family: var(--klinik-display); font-weight: 700; font-size: 1rem; color: #1F2937; }
+.notif-readall { display: inline-flex; align-items: center; gap: .3rem; border: 0; background: none; padding: .2rem .4rem; border-radius: 8px; color: #0B7A7C; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.notif-readall:hover { background: #EAF5F5; color: #074F51; }
+.notif-scroll { max-height: 400px; overflow-y: auto; }
+.notif-foot {
+  display: flex; align-items: center; justify-content: center; gap: .3rem; padding: .7rem 1rem;
+  border-top: 1px solid var(--klinik-line); background: #F7FBFB; color: #0B7A7C; font-weight: 600; font-size: .85rem; text-decoration: none;
+}
+.notif-foot .ti { transition: transform .2s ease; }
+.notif-foot:hover { background: #EAF5F5; color: #074F51; }
+.notif-foot:hover .ti { transform: translateX(3px); }
+
+/* Satu notifikasi */
+.notif-item { --nt: #0B7A7C; --nt-bg: #E8F5F4; position: relative; display: flex; align-items: stretch; border-bottom: 1px solid #EDF3F3; }
+.notif-item:last-child { border-bottom: 0; }
+.notif-item.tone-blue  { --nt: #1D6FB8; --nt-bg: #E8F1FB; }
+.notif-item.tone-green { --nt: #15803D; --nt-bg: #E7F6EC; }
+.notif-item.tone-amber { --nt: #B45309; --nt-bg: #FEF5E0; }
+.notif-item.tone-red   { --nt: #B91C1C; --nt-bg: #FDEBEB; }
+.notif-link { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: .8rem; padding: .85rem 1.1rem; color: inherit; text-decoration: none; transition: background-color .15s ease; }
+.notif-link:hover { background: #F4FAFA; color: inherit; text-decoration: none; }
+.notif-item.is-unread { background: linear-gradient(90deg, rgba(11, 122, 124, .06), transparent 60%); }
+.notif-item.is-unread::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--nt); }
+.notif-ico { flex: none; width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--nt-bg); color: var(--nt); font-size: 1.2rem; }
+.notif-body { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.notif-title { font-weight: 600; font-size: .9rem; color: #1F2937; }
+.notif-item:not(.is-unread) .notif-title { font-weight: 500; }
+.notif-msg { font-size: .82rem; color: #5B6770; margin-top: .1rem; }
+.notif-time { display: inline-flex; align-items: center; gap: .25rem; margin-top: .3rem; font-size: .74rem; color: #8A97A0; }
+.notif-dot { flex: none; width: 9px; height: 9px; margin-top: .4rem; border-radius: 50%; background: var(--nt); box-shadow: 0 0 0 3px var(--nt-bg); }
+.notif-del { display: flex; align-items: center; padding-right: 1rem; }
+.notif-del .btn { color: #8A97A0; }
+.notif-del .btn:hover { background: #FDEBEB; border-color: #F3B8B8; color: #B91C1C; }
+
+.notif-empty { padding: 2rem 1rem; text-align: center; }
+.notif-empty-ico { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-bottom: .6rem; border-radius: 50%; background: #E8F5F4; color: #0B7A7C; font-size: 1.6rem; }
+
+/* Halaman daftar */
+.notif-page-list .notif-link { padding: 1rem 1.5rem; }
+.notif-page-list .notif-msg { font-size: .875rem; }
+.notif-tabs .btn { border-color: #D5E3E3; color: #4B5B5B; font-weight: 500; }
+.notif-tabs .btn.active { background: #0B7A7C; border-color: #0B7A7C; color: #fff; }
+.notif-tabs .btn:not(.active):hover { background: #EAF5F5; color: #074F51; }
+.notif-tab-count { display: inline-block; min-width: 1.25rem; padding: 0 .35rem; margin-left: .25rem; border-radius: 999px; background: #E5484D; color: #fff; font-size: .7rem; line-height: 1.25rem; text-align: center; }
+
+/* Lencana di menu sidebar */
+.nav-notif-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #E5484D; color: #fff; font-size: .7rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+aside.navbar-vertical .nav-link.active .nav-notif-badge { margin-right: .5rem; }
+.sidebar-collapsed .nav-notif-badge { display: none; }
+
+/* Mode gelap */
+:root[data-bs-theme="dark"] .notif-toggle { color: #C9D6D6; }
+:root[data-bs-theme="dark"] .notif-toggle:hover, :root[data-bs-theme="dark"] .notif-toggle.show { background: rgba(127, 214, 194, .12); color: #7FD6C2; }
+:root[data-bs-theme="dark"] .notif-badge { box-shadow: 0 0 0 2px #101D1E; }
+:root[data-bs-theme="dark"] .notif-menu { border-color: #1F3637; box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+:root[data-bs-theme="dark"] .notif-head, :root[data-bs-theme="dark"] .notif-foot { border-color: #1F3637; }
+:root[data-bs-theme="dark"] .notif-head-title, :root[data-bs-theme="dark"] .notif-title { color: #F2F8F8; }
+:root[data-bs-theme="dark"] .notif-readall, :root[data-bs-theme="dark"] .notif-foot { color: #7FD6C2; }
+:root[data-bs-theme="dark"] .notif-foot { background: #0E1A1B; }
+:root[data-bs-theme="dark"] .notif-readall:hover, :root[data-bs-theme="dark"] .notif-foot:hover { background: rgba(127, 214, 194, .1); color: #BFEFE3; }
+:root[data-bs-theme="dark"] .notif-item { border-bottom-color: #1A2E2F; --nt: #7FD6C2; --nt-bg: rgba(127, 214, 194, .14); }
+:root[data-bs-theme="dark"] .notif-item.tone-blue  { --nt: #6DB2F2; --nt-bg: rgba(59, 130, 246, .18); }
+:root[data-bs-theme="dark"] .notif-item.tone-green { --nt: #5ED88A; --nt-bg: rgba(34, 197, 94, .16); }
+:root[data-bs-theme="dark"] .notif-item.tone-amber { --nt: #F5B454; --nt-bg: rgba(245, 158, 11, .16); }
+:root[data-bs-theme="dark"] .notif-item.tone-red   { --nt: #F58A8A; --nt-bg: rgba(239, 68, 68, .18); }
+:root[data-bs-theme="dark"] .notif-item.is-unread { background: linear-gradient(90deg, rgba(127, 214, 194, .08), transparent 60%); }
+:root[data-bs-theme="dark"] .notif-link:hover { background: rgba(127, 214, 194, .07); }
+:root[data-bs-theme="dark"] .notif-msg { color: #A3B5B5; }
+:root[data-bs-theme="dark"] .notif-time { color: #7C9090; }
+:root[data-bs-theme="dark"] .notif-empty-ico { background: rgba(127, 214, 194, .14); color: #7FD6C2; }
+:root[data-bs-theme="dark"] .notif-del .btn:hover { background: rgba(239, 68, 68, .15); border-color: rgba(239, 68, 68, .4); color: #F58A8A; }
+:root[data-bs-theme="dark"] .notif-tabs .btn { border-color: #2A4546; color: #C9D6D6; }
+:root[data-bs-theme="dark"] .notif-tabs .btn.active { background: #2BA3A5; border-color: #2BA3A5; color: #06191A; }
+:root[data-bs-theme="dark"] .notif-tabs .btn:not(.active):hover { background: rgba(127, 214, 194, .1); color: #BFEFE3; }
+@media (prefers-reduced-motion: reduce) { .notif-toggle.has-unread i { animation: none; } .notif-foot .ti { transition: none; } }
+@media (max-width: 575.98px) { .notif-page-list .notif-link { padding: .9rem 1rem; } .notif-menu { position: fixed !important; top: 3.9rem !important; left: .75rem !important; right: .75rem !important; width: auto; max-width: none; transform: none !important; } }

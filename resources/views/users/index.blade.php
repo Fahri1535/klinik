@@ -1,0 +1,116 @@
+@extends('layouts.app')
+@section('title', 'User & Role')
+
+@section('content')
+@php
+  $kataCari = request('q');
+  $roleFilter = request('role');
+  $warnaRole = ['admin' => 'bg-teal-lt', 'dokter' => 'bg-azure-lt', 'pasien' => 'bg-secondary-lt'];
+  $teksKosong = ($kataCari || $roleFilter) ? 'Tidak ada user yang cocok dengan pencarian' : 'Belum ada data user';
+@endphp
+
+<x-page-header title="User & Role" subtitle="Kelola akun login dan hak akses.">
+  <a href="{{ route('users.create') }}" class="btn btn-primary">
+    <i class="ti ti-plus me-1"></i>Tambah User
+  </a>
+</x-page-header>
+
+<div class="row row-cards mb-3">
+  <div class="col-sm-6 col-lg-3">
+    <x-mini-stat label="Total User" :value="\App\Models\User::count()" icon="users" />
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <x-mini-stat label="Admin" :value="\App\Models\User::role('admin')->count()" icon="shield-lock" tone="teal" />
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <x-mini-stat label="Dokter" :value="\App\Models\User::role('dokter')->count()" icon="stethoscope" tone="azure" />
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <x-mini-stat label="Pasien" :value="\App\Models\User::role('pasien')->count()" icon="user-heart" tone="green" />
+  </div>
+</div>
+
+
+<div class="card">
+  <div class="card-body border-bottom py-3">
+    <form method="GET" action="{{ route('users.index') }}" class="d-flex flex-wrap gap-2">
+      <div class="input-icon flex-fill">
+        <span class="input-icon-addon"><i class="ti ti-search"></i></span>
+        <input type="search" name="q" value="{{ $kataCari }}" class="form-control" placeholder="Cari nama atau email…">
+      </div>
+      <select name="role" class="form-select w-auto">
+        <option value="">Semua role</option>
+        @foreach(\App\Http\Requests\UserRequest::ROLES as $r)
+          <option value="{{ $r }}" @selected($roleFilter === $r)>{{ ucfirst($r) }}</option>
+        @endforeach
+      </select>
+      <x-sort-button :options="['name' => 'Nama', 'email' => 'Email', 'role' => 'Role']" />
+      <button type="submit" class="btn">Cari</button>
+      @if($kataCari || $roleFilter)
+        <a href="{{ route('users.index') }}" class="btn btn-link">Reset</a>
+      @endif
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table table-flag">
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th class="w-1">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        @forelse($users as $u)
+          @php $nama = $u->roles->first()?->name; @endphp
+          <tr class="{{ $u->id === auth()->id() ? 'row-active' : '' }}">
+            <td><x-avatar-name :name="$u->name" :sub="$u->id === auth()->id() ? 'Akun Anda' : null" /></td>
+            <td class="text-secondary"><span class="cell-icon"><i class="ti ti-mail"></i>{{ $u->email }}</span></td>
+            <td>
+              @if($nama)
+                <span class="badge {{ $warnaRole[$nama] ?? 'bg-secondary-lt' }}"><i class="ti ti-{{ ['admin' => 'shield-lock', 'dokter' => 'stethoscope', 'pasien' => 'user-heart'][$nama] ?? 'user' }} me-1"></i>{{ ucfirst($nama) }}</span>
+              @else
+                <span class="text-secondary">-</span>
+              @endif
+            </td>
+            <td class="aksi-col">
+              <div class="btn-list flex-nowrap">
+              <a href="{{ route('users.edit', $u) }}" class="btn btn-sm btn-icon" title="Ubah" aria-label="Ubah"><i class="ti ti-pencil"></i></a>
+              @if($u->id !== auth()->id())
+                <button type="button" class="btn btn-sm btn-icon btn-outline-danger"
+                        data-bs-toggle="modal" data-bs-target="#hapus-{{ $u->id }}" title="Hapus" aria-label="Hapus"><i class="ti ti-trash"></i></button>
+              @endif
+              </div>
+            </td>
+          </tr>
+        @empty
+          <tr>
+            <td colspan="4">
+              <x-empty-state :text="$teksKosong" icon="users" />
+            </td>
+          </tr>
+        @endforelse
+      </tbody>
+    </table>
+  </div>
+
+  @if($users->total() > 0)
+    <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="text-secondary small">
+        Menampilkan {{ $users->firstItem() }}-{{ $users->lastItem() }} dari {{ $users->total() }} user
+      </div>
+      @if($users->hasPages())
+        <div>{{ $users->links() }}</div>
+      @endif
+    </div>
+  @endif
+</div>
+
+@foreach($users as $u)
+  @if($u->id !== auth()->id())
+    <x-delete-modal :id="'hapus-'.$u->id" :action="route('users.destroy', $u)" :name="$u->name" />
+  @endif
+@endforeach
+@endsection
