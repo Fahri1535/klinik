@@ -1,6 +1,18 @@
 @extends('layouts.app')
 @section('title', 'User & Role')
 
+@push('styles')
+<style>
+  /* Kolom Aksi (ubah/hapus) selalu terlihat walau tabel digulir ke samping */
+  .tabel-user th.w-1, .tabel-user td.aksi-col { position: sticky; right: 0; z-index: 1; box-shadow: -6px 0 6px -6px rgba(0,0,0,.15); }
+  .tabel-user td.aksi-col { background: var(--tblr-card-bg, #fff); }
+  .tabel-user thead th.w-1 { background: #E8F4F1; }
+  .tabel-user tr.row-active td.aksi-col { background-color: #F1FAF9; }
+  :root[data-bs-theme="dark"] .tabel-user thead th.w-1 { background: #142A2B; }
+  :root[data-bs-theme="dark"] .tabel-user tr.row-active td.aksi-col { background-color: #142628; }
+</style>
+@endpush
+
 @section('content')
 @php
   $kataCari = request('q');
@@ -53,7 +65,7 @@
   </div>
 
   <div class="table-responsive">
-    <table class="table table-vcenter card-table table-flag">
+    <table class="table table-vcenter card-table table-flag tabel-user">
       <thead>
         <tr>
           <th>Nama</th>
