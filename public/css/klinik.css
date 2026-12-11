@@ -1184,60 +1184,6 @@ aside.navbar-vertical .nav-link-logout:hover { background: rgba(255, 255, 255, .
   .auth-hero, .auth-box, .auth-foot, .auth-hero-toggle, .auth-top-brand { transition: none !important; }
 }
 
-/* ===== Panel akun demo di halaman login ===== */
-.demo-panel {
-  margin-top: 2rem; padding: 1rem; border-radius: 16px; border: 1px solid #E3EEEE;
-  background: #fff;
-}
-.demo-head { display: flex; align-items: center; gap: .75rem; margin-bottom: .9rem; padding: 0 .15rem; }
-.demo-head-ico {
-  flex: none; width: 2.4rem; height: 2.4rem; display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 11px; background: #fff; color: #0B7A7C; font-size: 1.25rem; box-shadow: 0 1px 3px rgba(7, 79, 81, .15);
-}
-.demo-head-title { font-weight: 600; font-size: .95rem; line-height: 1.25; }
-.demo-head-sub { color: #5F7777; font-size: .8rem; line-height: 1.35; }
-.demo-list { display: grid; gap: .55rem; }
-.demo-item {
-  display: flex; align-items: center; gap: .8rem; width: 100%; padding: .55rem .65rem .55rem .6rem; text-align: left; color: inherit;
-  background: #fff; border: 1px solid #DCEBEA; border-radius: 12px; box-shadow: 0 1px 2px rgba(7, 79, 81, .05);
-  transition: border-color .15s, box-shadow .15s, transform .15s;
-}
-.demo-item:hover { border-color: #7FBFBE; box-shadow: 0 8px 16px -10px rgba(7, 79, 81, .4); transform: translateY(-1px); }
-.demo-item:focus-visible { outline: 2px solid #0B7A7C; outline-offset: 2px; }
-.demo-ico {
-  flex: none; width: 2.4rem; height: 2.4rem; display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 11px; background: linear-gradient(135deg, #0B7A7C 0%, #095F61 100%); color: #fff; font-size: 1.2rem;
-  box-shadow: 0 4px 10px -4px rgba(11, 122, 124, .6);
-}
-.demo-info { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
-.demo-info strong { font-size: .92rem; font-weight: 600; }
-.demo-info small { color: #5F7777; font-size: .8rem; overflow: hidden; text-overflow: ellipsis; }
-.demo-go {
-  flex: none; display: inline-flex; align-items: center; gap: .3rem; padding: .28rem .7rem; border-radius: 999px;
-  background: #E3F3F2; color: #0B7A7C; font-size: .78rem; font-weight: 600; transition: background .15s, color .15s;
-}
-.demo-item:hover .demo-go, .demo-item.is-terpilih .demo-go { background: #0B7A7C; color: #fff; }
-.demo-item.is-terpilih { border-color: #0B7A7C; box-shadow: 0 0 0 3px rgba(11, 122, 124, .14); }
-.demo-pass { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: .9rem; color: #4F6A6A; font-size: .8125rem; }
-.demo-pass > i { color: #0B7A7C; font-size: 1rem; }
-.demo-pass code { padding: .1rem .45rem; border-radius: 6px; background: #fff; color: #095F61; box-shadow: inset 0 0 0 1px #D3E9E7; }
-
-:root[data-bs-theme="dark"] .demo-panel { background: rgba(127, 214, 194, .05); border-color: #1F3637; }
-:root[data-bs-theme="dark"] .demo-head-ico { background: #101D1E; color: #7FD6C2; box-shadow: inset 0 0 0 1px #1F3637; }
-:root[data-bs-theme="dark"] .demo-head-sub, :root[data-bs-theme="dark"] .demo-info small { color: #93A7A7; }
-:root[data-bs-theme="dark"] .demo-item { background: #101D1E; border-color: #1F3637; box-shadow: none; }
-:root[data-bs-theme="dark"] .demo-item:hover { border-color: #2F5658; box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .7); }
-:root[data-bs-theme="dark"] .demo-item.is-terpilih { border-color: #7FD6C2; box-shadow: 0 0 0 3px rgba(127, 214, 194, .14); }
-:root[data-bs-theme="dark"] .demo-go { background: rgba(127, 214, 194, .12); color: #7FD6C2; }
-:root[data-bs-theme="dark"] .demo-item:hover .demo-go, :root[data-bs-theme="dark"] .demo-item.is-terpilih .demo-go { background: #0B7A7C; color: #fff; }
-:root[data-bs-theme="dark"] .demo-pass { color: #93A7A7; }
-:root[data-bs-theme="dark"] .demo-pass > i { color: #7FD6C2; }
-:root[data-bs-theme="dark"] .demo-pass code { background: #101D1E; color: #7FD6C2; box-shadow: inset 0 0 0 1px #1F3637; }
-@media (max-width: 575.98px) {
-  .demo-panel { padding: .85rem; }
-  .demo-go-text { display: none; }
-  .demo-go { padding: .3rem .5rem; }
-}
 
 /* ===== Panel kiri: isi selalu setinggi layar (tidak melar mengikuti panjang form) =====
    Isi dibungkus .hero-inner yang menempel di layar saat halaman digulir, jadi jarak logo dan judul tetap rapi. */
@@ -1251,24 +1197,6 @@ aside.navbar-vertical .nav-link-logout:hover { background: rgba(255, 255, 255, .
 @media (max-width: 991.98px) {
   .auth-hero > .hero-inner { position: relative; min-height: 0; padding: 1.1rem 1.5rem; }
 }
-
-/* ===== Akun demo: seluruh kartu berubah hijau teal saat kursor diarahkan ===== */
-.demo-item { transition: background .2s, border-color .2s, box-shadow .2s, color .2s, transform .15s; }
-.demo-item:hover {
-  background: linear-gradient(135deg, #0B7A7C 0%, #095F61 100%); border-color: #095F61; color: #fff;
-  box-shadow: 0 12px 22px -12px rgba(7, 79, 81, .65);
-}
-.demo-item:hover .demo-info small { color: rgba(255, 255, 255, .8); }
-.demo-item:hover .demo-ico { background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
-.demo-item:hover .demo-go, .demo-item.is-terpilih:hover .demo-go { background: #fff; color: #095F61; }
-
-:root[data-bs-theme="dark"] .demo-item:hover {
-  background: linear-gradient(135deg, #0B7A7C 0%, #085C5E 100%); border-color: #1B9A9C;
-  box-shadow: 0 12px 22px -12px rgba(0, 0, 0, .75);
-}
-:root[data-bs-theme="dark"] .demo-item:hover .demo-info small { color: rgba(255, 255, 255, .8); }
-:root[data-bs-theme="dark"] .demo-item:hover .demo-go,
-:root[data-bs-theme="dark"] .demo-item.is-terpilih:hover .demo-go { background: #fff; color: #095F61; }
 
 
 /* ===== Tautan "Belum punya akun? Daftar" di bawah tombol Masuk ===== */

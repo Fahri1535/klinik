@@ -4,29 +4,8 @@
 (function () {
   var KEY = 'klinik.login.iseng';              // 'off' = dimatikan pengguna
 
-  /* Mode normal: tekan Ctrl untuk memunculkan tombol "Nyalakan mode iseng" (pojok kanan bawah). */
-  function pasangPemicuNyala() {
-    var nyala = document.createElement('button');
-    nyala.type = 'button'; nyala.id = 'iseng-nyala'; nyala.className = 'btn iseng-reset';
-    nyala.setAttribute('aria-hidden', 'true'); nyala.tabIndex = -1;
-    nyala.innerHTML = '<i class="ti ti-sparkles" aria-hidden="true"></i>Nyalakan mode iseng';
-    document.body.appendChild(nyala);
-    var pewaktu = null;
-    function sembunyi() { nyala.classList.remove('tampil'); nyala.setAttribute('aria-hidden', 'true'); nyala.tabIndex = -1; }
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Control' || e.repeat || e.shiftKey || e.altKey || e.metaKey) return;
-      nyala.classList.add('tampil'); nyala.removeAttribute('aria-hidden'); nyala.tabIndex = 0;
-      clearTimeout(pewaktu);
-      pewaktu = setTimeout(function () { if (!nyala.matches(':hover') && document.activeElement !== nyala) sembunyi(); }, 6000);
-    });
-    nyala.addEventListener('click', function () {
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      location.reload();
-    });
-  }
   try {
-    if (/[?&]iseng=1/.test(location.search)) localStorage.removeItem(KEY); // hidupkan lagi
-    if (localStorage.getItem(KEY) === 'off') { console.info('[iseng] MODE ISENG MATI (localStorage). Buka halaman dengan ?iseng=1 untuk menyalakan.'); pasangPemicuNyala(); return; }
+    if (localStorage.getItem(KEY) === 'off') { return; }
   } catch (e) {}
 
   var CFG = {
